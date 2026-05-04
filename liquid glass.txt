@@ -1,0 +1,15 @@
+float px = uv.x*(uSize.x/2.0) - uPos1.x;
+float py = uv.y*(uSize.y/2.0) - uPos1.y;
+float r = 100.0;
+float f = 0.05;
+float a = sqrt(pow(px,2.0)+pow(py,2.0));
+if(a<r){
+    vec2 dir = normalize(vec2(px,py));
+    vec2 offset = -dir * f * (d/r) * (d/r) * (d/r) * (d/r) * (d/r) * (d/r) * (d/r) * (d/r);
+    //gl_FragColor = texture2D(uRenderTexture,vec2(uvX,uvY)+offset);
+    vec4 c = blur(vec2(uvX,uvY)+offset, 2.0/uSize.X);
+    gl_FragColor = c;
+}else{
+    gl_FragColor = texture2D(uRenderTexture,vec2(uvX,uvY));
+}
+return;
